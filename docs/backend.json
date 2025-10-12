@@ -1,0 +1,545 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile within the LifeLine application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user profile was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "email",
+        "createdAt"
+      ]
+    },
+    "MedicalDocument": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MedicalDocument",
+      "type": "object",
+      "description": "Represents a medical document uploaded by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the medical document."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N MedicalDocument)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title or name of the medical document."
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Date and time when the document was uploaded.",
+          "format": "date-time"
+        },
+        "fileURL": {
+          "type": "string",
+          "description": "URL where the document is stored.",
+          "format": "uri"
+        },
+        "extractedData": {
+          "type": "string",
+          "description": "Extracted data by the AI, like medicines and diseases"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "uploadDate",
+        "fileURL"
+      ]
+    },
+    "Medication": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Medication",
+      "type": "object",
+      "description": "Represents a medication that a user is taking.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the medication."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Medication)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the medication."
+        },
+        "dosage": {
+          "type": "string",
+          "description": "Dosage information for the medication."
+        },
+        "frequency": {
+          "type": "string",
+          "description": "Frequency of taking the medication (e.g., daily, twice a day)."
+        },
+        "reminderTime": {
+          "type": "string",
+          "description": "Time of day to send medication reminders.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "dosage",
+        "frequency",
+        "reminderTime"
+      ]
+    },
+    "Appointment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Appointment",
+      "type": "object",
+      "description": "Represents a medical appointment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the appointment."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Appointment)"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "Name of the doctor or healthcare provider."
+        },
+        "appointmentDateTime": {
+          "type": "string",
+          "description": "Date and time of the appointment.",
+          "format": "date-time"
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the appointment."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the appointment."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "doctorName",
+        "appointmentDateTime",
+        "location"
+      ]
+    },
+    "DietPlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DietPlan",
+      "type": "object",
+      "description": "Represents a personalized diet plan for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the diet plan."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N DietPlan)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the diet plan."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the diet plan."
+        },
+        "weeklyDataId": {
+          "type": "string",
+          "description": "Reference to WeeklyHealthData. (Relationship: WeeklyHealthData 1:N DietPlan)"
+        },
+        "meals": {
+          "type": "array",
+          "description": "List of meals for each day.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "description",
+        "meals"
+      ]
+    },
+    "ExercisePlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ExercisePlan",
+      "type": "object",
+      "description": "Represents a personalized exercise plan for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the exercise plan."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ExercisePlan)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the exercise plan."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the exercise plan."
+        },
+        "weeklyDataId": {
+          "type": "string",
+          "description": "Reference to WeeklyHealthData. (Relationship: WeeklyHealthData 1:N ExercisePlan)"
+        },
+        "exercises": {
+          "type": "array",
+          "description": "List of exercises for each day.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "description",
+        "exercises"
+      ]
+    },
+    "EmergencyContact": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EmergencyContact",
+      "type": "object",
+      "description": "Represents an emergency contact for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the emergency contact."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N EmergencyContact)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the emergency contact."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone number of the emergency contact."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the emergency contact.",
+          "format": "email"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "phoneNumber"
+      ]
+    },
+    "ChatHistory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatHistory",
+      "type": "object",
+      "description": "Represents a chat history session between a user and the AI companion.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the chat session."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ChatHistory)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Timestamp indicating when the chat session started.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "Timestamp indicating when the chat session ended.",
+          "format": "date-time"
+        },
+        "messages": {
+          "type": "array",
+          "description": "Array of chat messages.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "startTime"
+      ]
+    },
+    "WeeklyHealthData": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WeeklyHealthData",
+      "type": "object",
+      "description": "Represents weekly health data for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the weekly health data."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N WeeklyHealthData)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date for which the health data is recorded.",
+          "format": "date-time"
+        },
+        "weight": {
+          "type": "number",
+          "description": "User's weight for the week."
+        },
+        "steps": {
+          "type": "number",
+          "description": "Number of steps taken during the week."
+        },
+        "sleepHours": {
+          "type": "number",
+          "description": "Number of sleep hours during the week."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}/profile/info",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information.  Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/medicalDocs/{docId}",
+        "definition": {
+          "entityName": "MedicalDocument",
+          "schema": {
+            "$ref": "#/backend/entities/MedicalDocument"
+          },
+          "description": "Stores medical documents uploaded by the user.  Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "docId",
+              "description": "The unique identifier for the medical document."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/medications/{medId}",
+        "definition": {
+          "entityName": "Medication",
+          "schema": {
+            "$ref": "#/backend/entities/Medication"
+          },
+          "description": "Stores medication details for the user. Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "medId",
+              "description": "The unique identifier for the medication."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/appointments/{appId}",
+        "definition": {
+          "entityName": "Appointment",
+          "schema": {
+            "$ref": "#/backend/entities/Appointment"
+          },
+          "description": "Stores appointment information for the user. Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "appId",
+              "description": "The unique identifier for the appointment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/dietPlans/{planId}",
+        "definition": {
+          "entityName": "DietPlan",
+          "schema": {
+            "$ref": "#/backend/entities/DietPlan"
+          },
+          "description": "Stores diet plans for the user. Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "planId",
+              "description": "The unique identifier for the diet plan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/exercisePlans/{planId}",
+        "definition": {
+          "entityName": "ExercisePlan",
+          "schema": {
+            "$ref": "#/backend/entities/ExercisePlan"
+          },
+          "description": "Stores exercise plans for the user. Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "planId",
+              "description": "The unique identifier for the exercise plan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/emergencyContacts/{contactId}",
+        "definition": {
+          "entityName": "EmergencyContact",
+          "schema": {
+            "$ref": "#/backend/entities/EmergencyContact"
+          },
+          "description": "Stores emergency contact information for the user. Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "contactId",
+              "description": "The unique identifier for the emergency contact."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/chatHistory/{sessionId}",
+        "definition": {
+          "entityName": "ChatHistory",
+          "schema": {
+            "$ref": "#/backend/entities/ChatHistory"
+          },
+          "description": "Stores chat history sessions for the user. Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "sessionId",
+              "description": "The unique identifier for the chat session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/weeklyHealthData/{weeklyDataId}",
+        "definition": {
+          "entityName": "WeeklyHealthData",
+          "schema": {
+            "$ref": "#/backend/entities/WeeklyHealthData"
+          },
+          "description": "Stores weekly health data for the user. Data is scoped to the authenticated user ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "weeklyDataId",
+              "description": "The unique identifier for the weekly health data."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure data isolation and simplified security rules by adhering to path-based ownership for user-specific data. Each user has a dedicated top-level collection (`/users/{userId}`) for their profile and related data, like medical documents, medications, appointments, diet and exercise plans, emergency contacts, and chat history. This eliminates the need for complex `get()` calls in security rules, as all data access is based on the authenticated user's ID.  The structure inherently supports QAPs (Rules are not Filters) because listing documents within a user's collection is always scoped to that user's data, preventing unauthorized access. This design facilitates atomic operations and simplifies debugging by making authorization intent explicit: a user can only access data under their own `userId` path."
+  }
+}
