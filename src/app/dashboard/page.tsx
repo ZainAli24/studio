@@ -29,13 +29,14 @@ import {
   Bot,
   User,
   Heart,
+  HeartPulse,
   Settings,
   LogOut,
   ChevronRight,
   Plus,
   Bell,
   Check,
-  AlertTriangle
+  AlertTriangle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
