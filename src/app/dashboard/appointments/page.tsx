@@ -29,7 +29,7 @@ import { PlusCircle } from 'lucide-react';
 import { placeholderAppointments } from '@/lib/placeholder-data';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { parse } from 'date-fns';
+import { parse, format } from 'date-fns';
 
 export default function AppointmentsPage() {
   const today = new Date();
@@ -108,20 +108,23 @@ export default function AppointmentsPage() {
           </TableHeader>
           <TableBody>
             {placeholderAppointments.map((apt) => {
-              const aptDate = parse(`${apt.date} ${apt.time}`, 'yyyy-MM-dd h:mm a', new Date());
-              const isPast = aptDate < today;
+              const aptDate = parse(apt.date, 'yyyy-MM-dd', new Date());
+              const aptTime = parse(apt.time, 'h:mm a', new Date());
+              const aptDateTime = new Date(
+                aptDate.getFullYear(),
+                aptDate.getMonth(),
+                aptDate.getDate(),
+                aptTime.getHours(),
+                aptTime.getMinutes()
+              );
+              const isPast = aptDateTime < today;
               
               return (
                 <TableRow key={apt.id}>
                   <TableCell className="font-medium">{apt.doctor}</TableCell>
                   <TableCell>{apt.speciality}</TableCell>
                   <TableCell>
-                    {new Date(apt.date).toLocaleDateString('en-PK', {
-                      month: 'long',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}{' '}
-                    at {apt.time}
+                    {format(aptDateTime, 'MMMM d, yyyy')} at {format(aptDateTime, 'h:mm a')}
                   </TableCell>
                   <TableCell>{apt.location}</TableCell>
                   <TableCell>
