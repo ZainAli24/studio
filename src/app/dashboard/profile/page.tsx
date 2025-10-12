@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -63,6 +62,7 @@ export default function ProfilePage() {
   const [contacts, setContacts] = useState<EmergencyContact[]>([
     { id: '1', name: 'Ahmed Khan', phoneNumber: '0300-1234567', email: 'ahmed.khan@email.com' },
   ]);
+  const [isContactDialogOpen, setIsContactDialogOpen] = useState(false);
 
   const profileForm = useForm<z.infer<typeof profileFormSchema>>({
     resolver: zodResolver(profileFormSchema),
@@ -70,6 +70,11 @@ export default function ProfilePage() {
       displayName: user?.displayName || '',
       email: user?.email || '',
     },
+    // Re-initialize form when user data is loaded
+    values: {
+        displayName: user?.displayName || '',
+        email: user?.email || '',
+    }
   });
 
   const contactForm = useForm<z.infer<typeof contactFormSchema>>({
@@ -91,11 +96,11 @@ export default function ProfilePage() {
   function onContactSubmit(data: z.infer<typeof contactFormSchema>) {
     setContacts([...contacts, { ...data, id: Date.now().toString() }]);
     contactForm.reset();
+    setIsContactDialogOpen(false);
     toast({
       title: 'Contact Added',
       description: `${data.name} has been added to your emergency contacts.`,
     });
-    // In a real app, you would close the dialog here.
   }
   
   function removeContact(id: string) {
@@ -111,7 +116,7 @@ export default function ProfilePage() {
       <div className="md:col-span-1">
         <Card>
           <CardHeader>
-            <CardTitle>User Profile</CardTitle>
+            <CardTitle className="font-headline">User Profile</CardTitle>
             <CardDescription>Manage your account details.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -160,18 +165,18 @@ export default function ProfilePage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle>Emergency Contacts</CardTitle>
+              <CardTitle className="font-headline">Emergency Contacts</CardTitle>
               <CardDescription>
                 These contacts will be notified in an emergency.
               </CardDescription>
             </div>
-             <Dialog>
+             <Dialog open={isContactDialogOpen} onOpenChange={setIsContactDialogOpen}>
               <DialogTrigger asChild>
                 <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Contact</Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Add New Emergency Contact</DialogTitle>
+                  <DialogTitle className="font-headline">Add New Emergency Contact</DialogTitle>
                   <DialogDescription>
                     Fill in the details of your emergency contact. This person will be notified when you use the SOS feature.
                   </DialogDescription>
@@ -258,4 +263,3 @@ export default function ProfilePage() {
       </div>
     </div>
   );
-}
