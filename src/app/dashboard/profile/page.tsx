@@ -122,7 +122,7 @@ export default function ProfilePage() {
           <CardContent>
             <div className="flex flex-col items-center space-y-4">
                <Avatar className="h-24 w-24">
-                <AvatarImage src={user?.photoURL || ''} alt={user?.displayName || 'User'} />
+                <AvatarImage src={user?.photoURL || undefined} alt={user?.displayName || 'User'} />
                 <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
               </Avatar>
               <Form {...profileForm}>
