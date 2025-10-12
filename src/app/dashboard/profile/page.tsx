@@ -40,7 +40,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { PlusCircle, Trash2 } from 'lucide-react';
+import { PlusCircle, Trash } from 'lucide-react';
 import { useFirebase } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
@@ -243,7 +243,7 @@ export default function ProfilePage() {
                     <TableCell>{contact.email || 'N/A'}</TableCell>
                     <TableCell className="text-right">
                        <Button variant="ghost" size="icon" onClick={() => removeContact(contact.id)}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
+                        <Trash className="h-4 w-4 text-destructive" />
                       </Button>
                     </TableCell>
                   </TableRow>

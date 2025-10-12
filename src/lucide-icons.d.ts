@@ -26,4 +26,5 @@ declare module 'lucide-react' {
     export const Sun: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Utensils: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Dumbbell: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Trash: React.FC<React.SVGProps<SVGSVGElement>>;
 }
