@@ -46,6 +46,7 @@ export default function DocumentsPage() {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: { 'image/*': ['.jpeg', '.png', '.jpg'], 'application/pdf': ['.pdf'] },
+    maxSize: 10 * 1024 * 1024, // 10MB
     multiple: false,
   });
 
@@ -101,9 +102,9 @@ export default function DocumentsPage() {
               <input {...getInputProps()} />
               <UploadCloud className="h-12 w-12 text-muted-foreground" />
               <p className="mt-4 text-center text-muted-foreground">
-                {isDragActive ? 'Drop the file here...' : 'Drag &amp; drop a file here, or click to select'}
+                {isDragActive ? 'Drop the file here...' : 'Drag & drop a file here, or click to select'}
               </p>
-              <p className="text-xs text-muted-foreground/80 mt-1">PNG, JPG, or PDF</p>
+              <p className="text-xs text-muted-foreground/80 mt-1">PNG, JPG, or PDF (Max 10MB)</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -141,7 +142,7 @@ export default function DocumentsPage() {
         <CardHeader>
           <CardTitle className="font-headline">Extracted Information</CardTitle>
           <CardDescription>
-            Data extracted from your document will appear here.
+            Data extracted from your document will appear here. You can then save them.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -156,9 +157,12 @@ export default function DocumentsPage() {
           ) : extractedData ? (
             <div className="space-y-6">
               <InfoSection title="Medications" icon={Pill} data={extractedData.medications} color="text-green-500" />
-              <InfoSection title="Dosages" icon={Pill} data={extractedData.dosages} color="text-green-500" />
-              <InfoSection title="Appointment Dates" icon={Calendar} data={extractedData.appointmentDates} color="text-blue-500" />
+              <InfoSection title="Dosages" icon={Pill} data={extractedData.dosages} color="text-blue-500" />
+              <InfoSection title="Appointment Dates" icon={Calendar} data={extractedData.appointmentDates} color="text-purple-500" />
               <InfoSection title="Diseases" icon={Activity} data={extractedData.diseases} color="text-yellow-500" />
+               <CardFooter className="p-0 pt-4">
+                <Button>Save Extracted Information</Button>
+              </CardFooter>
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center p-10 h-full">

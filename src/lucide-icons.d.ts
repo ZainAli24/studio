@@ -29,6 +29,7 @@ declare module 'lucide-react' {
     export const Trash: React.FC<React.SVGProps<SVGSVGElement>>;
     export const LogOut: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Settings: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const UploadCloud: React.FC<React.SVGProps<SVGSVGElement>>;
 
     export const ChevronRight: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Plus: React.FC<React.SVGProps<SVGSVGElement>>;

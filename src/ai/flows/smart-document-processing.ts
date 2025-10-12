@@ -29,8 +29,10 @@ const ProcessMedicalDocumentOutputSchema = z.object({
     .describe('A list of dosages extracted from the document.'),
   appointmentDates: z
     .array(z.string())
-    .describe('A list of appointment dates extracted from the document.'),
-  diseases: z.array(z.string()).describe('A list of diseases mentioned in the document.'),
+    .describe('A list of appointment dates extracted from the document in YYYY-MM-DD format.'),
+  diseases: z.array(z.string()).describe('A list of diseases or conditions mentioned in the document.'),
+  summary: z.string().describe('A 2-3 sentence summary of the document in simple Urdu/English.'),
+  documentType: z.enum(["prescription", "lab_report", "x_ray", "medical_certificate", "other"]).describe("The type of the medical document."),
 });
 export type ProcessMedicalDocumentOutput = z.infer<typeof ProcessMedicalDocumentOutputSchema>;
 
@@ -44,21 +46,20 @@ const prompt = ai.definePrompt({
   name: 'processMedicalDocumentPrompt',
   input: {schema: ProcessMedicalDocumentInputSchema},
   output: {schema: ProcessMedicalDocumentOutputSchema},
-  prompt: `You are an AI assistant specializing in extracting medical information from documents.
+  prompt: `You are a medical AI assistant analyzing a Pakistani medical document. Your task is to extract structured information accurately.
 
-You will receive a medical document as input. Your task is to extract the following information:
-- Medication names
-- Dosages
-- Appointment dates
-- Diseases mentioned
+Analyze the document provided via the data URI. Extract the following information and return ONLY a valid JSON object. Do not include markdown or any other text outside the JSON.
+
+- **medications**: List all medication names.
+- **dosages**: List the corresponding dosage for each medication.
+- **appointmentDates**: Extract any follow-up appointment dates in "YYYY-MM-DD" format.
+- **diseases**: Identify any diseases or medical conditions mentioned.
+- **summary**: Provide a concise 2-3 sentence summary of the document's content in simple, easy-to-understand Urdu or English.
+- **documentType**: Classify the document as "prescription", "lab_report", "x_ray", "medical_certificate", or "other".
 
 Document: {{media url=documentDataUri}}
 
-Return the extracted information in the specified JSON format.
-
-Make sure to extract data even if the image quality is low due to the Pakistani context.
-
-Output the data in English.
+Make sure to extract data even if the image quality is low, which can be common. Output all extracted text in English.
 `,
 });
 
