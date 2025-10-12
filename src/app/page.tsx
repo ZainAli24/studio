@@ -7,11 +7,13 @@ import {
   FileText,
   Clock,
   Siren,
-  MessageSquareHeart,
+  MessageSquare,
   Sparkles,
   Loader2,
   Github,
   Pill,
+  Heart,
+  ArrowRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -51,7 +53,12 @@ const featureCards = [
     description: 'One-tap alert to notify your family instantly.',
   },
   {
-    icon: <MessageSquareHeart className="h-8 w-8" />,
+    icon: (
+        <div className="relative">
+            <MessageSquare className="h-8 w-8" />
+            <Heart className="absolute -top-1 -right-1 h-4 w-4 text-primary fill-primary" />
+        </div>
+    ),
     title: 'AI Health Companion',
     description: 'Chat with an empathetic AI for emotional support.',
   },

@@ -7,7 +7,6 @@ declare module 'lucide-react' {
     export const Sparkles: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Clock: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Siren: React.FC<React.SVGProps<SVGSVGElement>>;
-    export const MessageSquareHeart: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Loader2: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Github: React.FC<React.SVGProps<SVGSVGElement>>;
     export const LayoutDashboard: React.FC<React.SVGProps<SVGSVGElement>>;
