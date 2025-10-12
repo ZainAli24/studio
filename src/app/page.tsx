@@ -22,7 +22,8 @@ import { cn } from '@/lib/utils';
 import {
   useFirebase,
 } from '@/firebase';
-import { GoogleAuthProvider, signInWithRedirect, getRedirectResult } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithRedirect, getRedirectResult, User } from 'firebase/auth';
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 const featureCards = [
   {
@@ -66,8 +67,33 @@ export default function LandingPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const router = useRouter();
-  const { auth, user, isUserLoading } = useFirebase();
+  const { auth, firestore, user, isUserLoading } = useFirebase();
   const { toast } = useToast();
+
+  const createUserProfile = async (firebaseUser: User) => {
+    if (!firestore) return;
+    const userRef = doc(firestore, 'users', firebaseUser.uid);
+    const userSnap = await getDoc(userRef);
+    if (!userSnap.exists()) {
+      // User is new, create a profile document
+      try {
+        await setDoc(userRef, {
+          displayName: firebaseUser.displayName,
+          email: firebaseUser.email,
+          photoURL: firebaseUser.photoURL,
+          createdAt: serverTimestamp(),
+        });
+      } catch (error) {
+        console.error("Error creating user profile:", error);
+        toast({
+          variant: 'destructive',
+          title: 'Profile Creation Failed',
+          description: 'Could not save your profile information. Please try again.',
+        });
+      }
+    }
+  };
+
 
   useEffect(() => {
     if (!isUserLoading) {
@@ -76,13 +102,15 @@ export default function LandingPage() {
       } else {
         // Check for redirect result when component mounts
         getRedirectResult(auth).then((result) => {
-          if (result) {
+          if (result && result.user) {
             // This is the sign-in result.
-            toast({
-              title: 'Signed in successfully!',
-              description: "Redirecting you to the dashboard...",
-            });
-            router.push('/dashboard');
+             createUserProfile(result.user).then(() => {
+                toast({
+                title: 'Signed in successfully!',
+                description: "Redirecting you to the dashboard...",
+                });
+                router.push('/dashboard');
+             });
           } else {
              // Not a redirect, safe to show page
             setIsLoading(false);
@@ -99,7 +127,7 @@ export default function LandingPage() {
         });
       }
     }
-  }, [user, isUserLoading, router, auth, toast]);
+  }, [user, isUserLoading, router, auth, toast, firestore]);
 
   const handleSignIn = async () => {
     if (!auth) return;
@@ -190,3 +218,5 @@ export default function LandingPage() {
     </div>
   );
 }
+
+    
