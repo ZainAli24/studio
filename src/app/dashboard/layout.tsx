@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Calendar,
   FileText,
@@ -11,7 +11,9 @@ import {
   MessageSquare,
   Pill,
   Siren,
-  ChevronLeft
+  User,
+  LogOut,
+  Settings
 } from 'lucide-react';
 import {
   SidebarProvider,
@@ -23,22 +25,24 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-  SidebarMenuSubButton,
-  useSidebar,
 } from '@/components/ui/sidebar';
 
 import { Logo } from '@/components/logo';
-import { UserNav } from '@/components/user-nav';
+import { useFirebase } from '@/firebase';
+import { signOut } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { cn } from '@/lib/utils';
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible';
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 export default function DashboardLayout({
   children,
@@ -46,6 +50,16 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { auth, user } = useFirebase();
+
+  const handleSignOut = async () => {
+    if (auth) {
+      await signOut(auth);
+      router.push('/');
+    }
+  };
+
 
   const isActive = (path: string) => {
     return pathname === path;
@@ -81,34 +95,62 @@ export default function DashboardLayout({
               ))}
             </SidebarMenu>
           </SidebarContent>
-          <SidebarFooter>
-            <UserNav />
+          <SidebarFooter className="hidden md:flex">
+             <ThemeToggle />
           </SidebarFooter>
         </Sidebar>
 
         <main className="flex-1">
-          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
+          <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
             <div className="flex items-center gap-2">
               <SidebarTrigger className="md:hidden" />
-              <h1 className="font-headline text-xl font-semibold hidden sm:block">
-                {navItems.find(item => item.href === pathname)?.label || 'Dashboard'}
-              </h1>
+               <div className="md:hidden">
+                 <Logo />
+               </div>
             </div>
             <div className="flex items-center gap-4">
-              <Button variant="destructive" className="items-center gap-2 hidden sm:flex">
-                <Siren className="h-5 w-5" />
-                <span>Emergency SOS</span>
-              </Button>
-              <ThemeToggle />
+              <ThemeToggle  className="hidden md:inline-flex" />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+                    <Avatar className="h-9 w-9">
+                      <AvatarImage src={user?.photoURL || undefined} alt={user?.displayName || 'User'} />
+                      <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">{user?.displayName || 'User'}</p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {user?.email || 'No email'}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem onClick={() => router.push('/dashboard/profile')}>
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Profile</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Settings</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleSignOut}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </header>
           <div className="p-4 sm:p-6">{children}</div>
         </main>
       </div>
-      <Button variant="destructive" size="icon" className="fixed bottom-4 right-4 h-14 w-14 rounded-full shadow-2xl sm:hidden">
-        <Siren className="h-7 w-7" />
-        <span className="sr-only">Emergency SOS</span>
-      </Button>
     </SidebarProvider>
   );
 }

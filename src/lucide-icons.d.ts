@@ -19,7 +19,7 @@ declare module 'lucide-react' {
     export const User: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Send: React.FC<React.SVGProps<SVGSVGElement>>;
     export const AlertTriangle: React.FC<React.SVGProps<SVGSVGElement>>;
-    export const UploadCloud: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Upload: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Activity: React.FC<React.SVGProps<SVGSVGElement>>;
     export const X: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Moon: React.FC<React.SVGProps<SVGSVGElement>>;
@@ -27,4 +27,11 @@ declare module 'lucide-react' {
     export const Utensils: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Dumbbell: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Trash: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const LogOut: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Settings: React.FC<React.SVGProps<SVGSVGElement>>;
+
+    export const ChevronRight: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Plus: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Bell: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Check: React.FC<React.SVGProps<SVGSVGElement>>;
 }
