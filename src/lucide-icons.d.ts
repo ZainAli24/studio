@@ -15,7 +15,7 @@ declare module 'lucide-react' {
     export const Heart: React.FC<React.SVGProps<SVGSVGElement>>;
     export const ChevronLeft: React.FC<React.SVGProps<SVGSVGElement>>;
     export const PlusCircle: React.FC<React.SVGProps<SVGSVGElement>>;
-    export const ArrowRight: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const ArrowRight: React.FC<React.SVG_Element>>;
     export const Bot: React.FC<React.SVGProps<SVGSVGElement>>;
     export const User: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Send: React.FC<React.SVGProps<SVGSVGElement>>;
