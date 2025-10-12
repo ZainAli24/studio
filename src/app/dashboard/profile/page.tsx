@@ -170,7 +170,7 @@ export default function ProfilePage() {
                 <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Contact</Button>
               </DialogTrigger>
               <DialogContent>
-                 <DialogHeader>
+                <DialogHeader>
                   <DialogTitle>Add New Emergency Contact</DialogTitle>
                   <DialogDescription>
                     Fill in the details of your emergency contact. This person will be notified when you use the SOS feature.
