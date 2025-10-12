@@ -28,6 +28,7 @@ import { PlusCircle } from 'lucide-react';
 import { placeholderAppointments } from '@/lib/placeholder-data';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { parse } from 'date-fns';
 
 export default function AppointmentsPage() {
   const today = new Date();
@@ -106,7 +107,7 @@ export default function AppointmentsPage() {
           </TableHeader>
           <TableBody>
             {placeholderAppointments.map((apt) => {
-              const aptDate = new Date(`${apt.date}T${apt.time.includes('AM') || apt.time.includes('PM') ? apt.time.replace(' AM', ':00').replace(' PM', ':00') : apt.time+':00'}`);
+              const aptDate = parse(`${apt.date} ${apt.time}`, 'yyyy-MM-dd h:mm a', new Date());
               const isPast = aptDate < today;
               
               return (
