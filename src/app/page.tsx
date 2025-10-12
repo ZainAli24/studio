@@ -21,10 +21,8 @@ import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 import {
   useFirebase,
-  initiateEmailSignIn,
-  initiateAnonymousSignIn,
 } from '@/firebase';
-import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithRedirect, getRedirectResult } from 'firebase/auth';
 
 const featureCards = [
   {
@@ -76,31 +74,39 @@ export default function LandingPage() {
       if (user) {
         router.push('/dashboard');
       } else {
-        setIsLoading(false);
+        // Check for redirect result when component mounts
+        getRedirectResult(auth).then((result) => {
+          if (result) {
+            // This is the sign-in result.
+            toast({
+              title: 'Signed in successfully!',
+              description: "Redirecting you to the dashboard...",
+            });
+            router.push('/dashboard');
+          } else {
+             // Not a redirect, safe to show page
+            setIsLoading(false);
+          }
+        }).catch(error => {
+          console.error('Google Sign-In Error:', error);
+          toast({
+            variant: 'destructive',
+            title: 'Uh oh! Something went wrong.',
+            description: 'Could not sign in with Google. Please try again.',
+          });
+          setIsLoading(false); // Show page even on error
+          setIsSigningIn(false);
+        });
       }
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, router, auth, toast]);
 
   const handleSignIn = async () => {
     if (!auth) return;
     setIsSigningIn(true);
-    try {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-      // The useEffect hook will handle the redirect on successful sign-in
-      toast({
-        title: 'Signed in successfully!',
-        description: "Redirecting you to the dashboard...",
-      });
-    } catch (error) {
-      console.error('Google Sign-In Error:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: 'Could not sign in with Google. Please try again.',
-      });
-      setIsSigningIn(false);
-    }
+    const provider = new GoogleAuthProvider();
+    // We don't need a try/catch here because errors will be caught by getRedirectResult
+    await signInWithRedirect(auth, provider);
   };
   
   if (isLoading) {
