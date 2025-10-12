@@ -27,7 +27,7 @@ export default function DocumentsPage() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [extractedData, setExtractedData = useState<ProcessMedicalDocumentOutput | null>(null);
+  const [extractedData, setExtractedData] = useState<ProcessMedicalDocumentOutput | null>(null);
   const { toast } = useToast();
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
