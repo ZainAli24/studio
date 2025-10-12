@@ -1,0 +1,30 @@
+declare module 'lucide-react' {
+    export const HeartPulse: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const FileText: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Pill: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const AlertCircle: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const MessageSquare: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Sparkles: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Clock: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Siren: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const MessageSquareHeart: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Loader2: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Github: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const LayoutDashboard: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Calendar: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Heart: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const ChevronLeft: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const PlusCircle: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const ArrowRight: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Bot: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const User: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Send: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const AlertTriangle: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const UploadCloud: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Activity: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const X: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Moon: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Sun: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Utensils: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Dumbbell: React.FC<React.SVGProps<SVGSVGElement>>;
+}
