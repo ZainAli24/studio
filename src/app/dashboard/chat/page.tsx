@@ -18,6 +18,8 @@ type Message = {
   isDistressed?: boolean;
 };
 
+const CHAT_HISTORY_LIMIT = 10;
+
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -50,12 +52,17 @@ export default function ChatPage() {
       content: input,
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setInput('');
     setIsLoading(true);
 
     try {
-      const chatHistory = messages.map(({ role, content }) => ({ role, content: content as string}));
+      // Get the last N messages for a scalable history ("sliding window")
+      const chatHistory = newMessages
+        .slice(-CHAT_HISTORY_LIMIT)
+        .map(({ role, content }) => ({ role, content: content as string}));
+
       const response = await aiChatCompanion({ userInput: input, chatHistory });
       
       const assistantMessage: Message = {
