@@ -30,41 +30,25 @@ export async function aiChatCompanion(input: AIChatCompanionInput): Promise<AICh
   return aiChatCompanionFlow(input);
 }
 
-const detectDistress = ai.defineTool({
-  name: 'detectDistress',
-  description: 'Detects if the user is in distress based on their message. Call this tool if the user expresses feelings of sadness, loneliness, or mentions a health problem.',
-  inputSchema: z.object({
-    message: z.string().describe('The user message to analyze for distress.'),
-  }),
-  outputSchema: z.boolean().describe('True if the user is in distress, false otherwise.'),
-}, async (input) => {
-  // Implement the distress detection logic here.
-  // This is a placeholder implementation.
-  // In a real application, you would use a more sophisticated method,
-  // such as analyzing the sentiment of the message using an NLP model.
-  const lowerCaseMessage = input.message.toLowerCase();
-  return lowerCaseMessage.includes('sad') || lowerCaseMessage.includes('lonely') || lowerCaseMessage.includes('problem') || lowerCaseMessage.includes('help');
-});
-
 const prompt = ai.definePrompt({
   name: 'aiChatCompanionPrompt',
   input: {schema: AIChatCompanionInputSchema},
   output: {schema: AIChatCompanionOutputSchema},
-  tools: [detectDistress],
   prompt: `You are a compassionate and culturally sensitive AI companion designed to provide emotional support and answer basic health-related questions for users in Pakistan.
 
-  Your responses should be empathetic, understanding, and tailored to the user's emotional state.
-  If the user expresses feelings of loneliness, sadness, or mentions a health problem, use the detectDistress tool to check is user is distressed.
-  If the user is distressed, offer support and suggest contacting family members or seeking professional help.
+Your responses should be empathetic, understanding, and tailored to the user's emotional state.
 
-  Here's the chat history (if any):
-  {{#each chatHistory}}
-  {{role}}: {{content}}
-  {{/each}}
+Analyze the user's input. If the user expresses feelings of loneliness, sadness, mentions a health problem, or uses words like 'help', 'problem', 'sad', or 'lonely', you MUST set the 'isDistressed' boolean field in your output to true. Otherwise, set it to false.
 
-  User Input: {{{userInput}}}
+If you determine the user is distressed, your response should offer support and gently suggest contacting family members or seeking professional help.
 
-  Response: `,
+Here is the conversation history:
+{{#each chatHistory}}
+{{role}}: {{content}}
+{{/each}}
+
+Current User Input: {{{userInput}}}
+`,
 });
 
 const aiChatCompanionFlow = ai.defineFlow(
