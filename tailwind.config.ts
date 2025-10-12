@@ -65,6 +65,8 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        success: '#4CAF50',
+        danger: '#F44336',
       },
       borderRadius: {
         lg: 'var(--radius)',

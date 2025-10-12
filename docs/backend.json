@@ -6,10 +6,6 @@
       "type": "object",
       "description": "Represents a user's profile within the LifeLine application.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user profile."
-        },
         "displayName": {
           "type": "string",
           "description": "The user's display name."
@@ -31,7 +27,6 @@
         }
       },
       "required": [
-        "id",
         "displayName",
         "email",
         "createdAt"
@@ -357,189 +352,57 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "google.com"
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}/profile/info",
-        "definition": {
-          "entityName": "UserProfile",
-          "schema": {
-            "$ref": "#/backend/entities/UserProfile"
-          },
-          "description": "Stores user profile information.  Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
       },
-      {
-        "path": "/users/{userId}/medicalDocs/{docId}",
-        "definition": {
-          "entityName": "MedicalDocument",
-          "schema": {
-            "$ref": "#/backend/entities/MedicalDocument"
-          },
-          "description": "Stores medical documents uploaded by the user.  Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "docId",
-              "description": "The unique identifier for the medical document."
-            }
-          ]
-        }
+      "description": "Stores user profile information. Data is scoped to the authenticated user ID."
+    },
+    "/users/{userId}/medicalDocs/{docId}": {
+      "schema": {
+        "$ref": "#/entities/MedicalDocument"
       },
-      {
-        "path": "/users/{userId}/medications/{medId}",
-        "definition": {
-          "entityName": "Medication",
-          "schema": {
-            "$ref": "#/backend/entities/Medication"
-          },
-          "description": "Stores medication details for the user. Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "medId",
-              "description": "The unique identifier for the medication."
-            }
-          ]
-        }
+      "description": "Stores medical documents uploaded by the user. Data is scoped to the authenticated user ID."
+    },
+    "/users/{userId}/medications/{medId}": {
+      "schema": {
+        "$ref": "#/entities/Medication"
       },
-      {
-        "path": "/users/{userId}/appointments/{appId}",
-        "definition": {
-          "entityName": "Appointment",
-          "schema": {
-            "$ref": "#/backend/entities/Appointment"
-          },
-          "description": "Stores appointment information for the user. Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "appId",
-              "description": "The unique identifier for the appointment."
-            }
-          ]
-        }
+      "description": "Stores medication details for the user. Data is scoped to the authenticated user ID."
+    },
+    "/users/{userId}/appointments/{appId}": {
+      "schema": {
+        "$ref": "#/entities/Appointment"
       },
-      {
-        "path": "/users/{userId}/dietPlans/{planId}",
-        "definition": {
-          "entityName": "DietPlan",
-          "schema": {
-            "$ref": "#/backend/entities/DietPlan"
-          },
-          "description": "Stores diet plans for the user. Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "planId",
-              "description": "The unique identifier for the diet plan."
-            }
-          ]
-        }
+      "description": "Stores appointment information for the user. Data is scoped to the authenticated user ID."
+    },
+    "/users/{userId}/dietPlans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/DietPlan"
       },
-      {
-        "path": "/users/{userId}/exercisePlans/{planId}",
-        "definition": {
-          "entityName": "ExercisePlan",
-          "schema": {
-            "$ref": "#/backend/entities/ExercisePlan"
-          },
-          "description": "Stores exercise plans for the user. Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "planId",
-              "description": "The unique identifier for the exercise plan."
-            }
-          ]
-        }
+      "description": "Stores diet plans for the user. Data is scoped to the authenticated user ID."
+    },
+    "/users/{userId}/exercisePlans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/ExercisePlan"
       },
-      {
-        "path": "/users/{userId}/emergencyContacts/{contactId}",
-        "definition": {
-          "entityName": "EmergencyContact",
-          "schema": {
-            "$ref": "#/backend/entities/EmergencyContact"
-          },
-          "description": "Stores emergency contact information for the user. Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "contactId",
-              "description": "The unique identifier for the emergency contact."
-            }
-          ]
-        }
+      "description": "Stores exercise plans for the user. Data is scoped to the authenticated user ID."
+    },
+    "/users/{userId}/emergencyContacts/{contactId}": {
+      "schema": {
+        "$ref": "#/entities/EmergencyContact"
       },
-      {
-        "path": "/users/{userId}/chatHistory/{sessionId}",
-        "definition": {
-          "entityName": "ChatHistory",
-          "schema": {
-            "$ref": "#/backend/entities/ChatHistory"
-          },
-          "description": "Stores chat history sessions for the user. Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "sessionId",
-              "description": "The unique identifier for the chat session."
-            }
-          ]
-        }
+      "description": "Stores emergency contact information for the user. Data is scoped to the authenticated user ID."
+    },
+    "/users/{userId}/chatHistory/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/ChatHistory"
       },
-      {
-        "path": "/users/{userId}/weeklyHealthData/{weeklyDataId}",
-        "definition": {
-          "entityName": "WeeklyHealthData",
-          "schema": {
-            "$ref": "#/backend/entities/WeeklyHealthData"
-          },
-          "description": "Stores weekly health data for the user. Data is scoped to the authenticated user ID.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "weeklyDataId",
-              "description": "The unique identifier for the weekly health data."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to ensure data isolation and simplified security rules by adhering to path-based ownership for user-specific data. Each user has a dedicated top-level collection (`/users/{userId}`) for their profile and related data, like medical documents, medications, appointments, diet and exercise plans, emergency contacts, and chat history. This eliminates the need for complex `get()` calls in security rules, as all data access is based on the authenticated user's ID.  The structure inherently supports QAPs (Rules are not Filters) because listing documents within a user's collection is always scoped to that user's data, preventing unauthorized access. This design facilitates atomic operations and simplifies debugging by making authorization intent explicit: a user can only access data under their own `userId` path."
+      "description": "Stores chat history sessions for the user. Data is scoped to the authenticated user ID."
+    }
   }
 }
