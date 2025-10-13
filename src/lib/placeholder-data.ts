@@ -3,8 +3,9 @@ export const placeholderMedications = [
     id: 'med1',
     name: 'Concor 5mg',
     dosage: '1 tablet',
-    schedule: 'Daily, after breakfast',
+    schedule: 'Twice daily',
     status: 'Upcoming',
+    instructions: 'Take with a full glass of water after breakfast and dinner.'
   },
   {
     id: 'med2',
@@ -12,6 +13,7 @@ export const placeholderMedications = [
     dosage: '1 tablet',
     schedule: 'Twice daily, after meals',
     status: 'Upcoming',
+    instructions: null,
   },
   {
     id: 'med3',
@@ -19,13 +21,15 @@ export const placeholderMedications = [
     dosage: '2 tablets',
     schedule: 'As needed for pain',
     status: 'As Needed',
+    instructions: 'Do not exceed 8 tablets in 24 hours.'
   },
   {
     id: 'med4',
     name: 'Disprin',
     dosage: '1 tablet',
-    schedule: 'Daily, before bed',
+    schedule: 'Once daily, before bed',
     status: 'Taken',
+    instructions: null
   },
 ];
 

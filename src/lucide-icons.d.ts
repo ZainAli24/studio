@@ -35,4 +35,6 @@ declare module 'lucide-react' {
     export const Plus: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Bell: React.FC<React.SVGProps<SVGSVGElement>>;
     export const Check: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Edit: React.FC<React.SVGProps<SVGSVGElement>>;
+    export const Info: React.FC<React.SVGProps<SVGSVGElement>>;
 }
