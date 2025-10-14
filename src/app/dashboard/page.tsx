@@ -24,7 +24,6 @@ import {
   Pill,
   Calendar,
   FileText,
-  ArrowRight,
   Upload,
   Bot,
   User,
@@ -50,12 +49,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useFirebase } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
+
 
 // Main Dashboard Component
 export default function DashboardPage() {
@@ -189,7 +189,6 @@ const TodaysSchedule = () => (
       <CardDescription>Aap ka aaj ka plan.</CardDescription>
     </CardHeader>
     <CardContent>
-      {/* <p className="text-muted-foreground text-center py-8">Aaj ka koi schedule nahi. Aaram karo! 😊</p> */}
        <ul className="space-y-4">
         <li className="flex items-center gap-4">
           <Checkbox id="med1" />
@@ -341,20 +340,59 @@ const EmergencyContacts = () => (
 );
 
 const EmergencyButton = () => {
+  const { user } = useFirebase();
+  const { toast } = useToast();
   const [isOpen, setIsOpen] = React.useState(false);
   const [countdown, setCountdown] = React.useState(5);
+  const [isSending, setIsSending] = React.useState(false);
+
+  const triggerAlert = async () => {
+    if (!user) return;
+    setIsSending(true);
+
+    try {
+      const response = await fetch('/api/emergency', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: user.uid,
+          triggeredBy: 'manual_button',
+          // TODO: Add location data if available
+          location: null 
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send alert.');
+      }
+
+      toast({
+        title: "✅ Alert Sent!",
+        description: `${data.contactsNotified} contacts have been notified. Help is on the way.`,
+      });
+
+    } catch (error: any) {
+      toast({
+        title: "❌ Alert Failed",
+        description: error.message,
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSending(false);
+      setIsOpen(false);
+    }
+  };
 
   React.useEffect(() => {
     let timer: NodeJS.Timeout;
-    if (isOpen && countdown > 0) {
+    if (isOpen && countdown > 0 && !isSending) {
       timer = setTimeout(() => setCountdown(c => c - 1), 1000);
-    } else if (isOpen && countdown === 0) {
-      // Send alert logic here
-      console.log("SENDING SOS!");
-      setIsOpen(false);
+    } else if (isOpen && countdown === 0 && !isSending) {
+      triggerAlert();
     }
     return () => clearTimeout(timer);
-  }, [isOpen, countdown]);
+  }, [isOpen, countdown, isSending]);
 
   const handleOpenChange = (open: boolean) => {
     if (open) {
@@ -377,22 +415,20 @@ const EmergencyButton = () => {
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="text-destructive"/> Family ko alert bhejein?</AlertDialogTitle>
           <AlertDialogDescription>
-            This will immediately send an alert to your family.
+            This will immediately send an alert to your family. An alert will be sent automatically in...
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="text-center text-6xl font-bold text-destructive my-4">
-          {countdown}
+          {isSending ? <Skeleton className="h-20 w-20 rounded-full mx-auto" /> : countdown}
         </div>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={() => setIsOpen(false)}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel onClick={() => setIsOpen(false)} disabled={isSending}>Cancel</AlertDialogCancel>
           <AlertDialogAction 
             className="bg-destructive hover:bg-destructive/90"
-            onClick={() => {
-              console.log("SENDING SOS IMMEDIATELY!");
-              setIsOpen(false);
-            }}
+            onClick={triggerAlert}
+            disabled={isSending}
           >
-            Send Now
+            {isSending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</> : "Send Now"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
